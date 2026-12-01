@@ -15,7 +15,7 @@
       --muted: #8c7b72;          /* 次要文字：柔和奶茶灰棕 */
       --danger: #e07a82;         /* 錯誤提示：粉嫩珊瑚紅 */
       --border: #d8ebe4;         /* 邊框：淡薄荷灰綠 */
-  }
+    }
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
     body {
       margin: 0; padding: 16px;
@@ -24,9 +24,9 @@
       line-height: 1.6;
     }
     .container {
-      max-width: 720px; margin: 0 auto;
+      max-width: 740px; margin: 0 auto;
       background: var(--card); border-radius: 16px;
-      padding: 24px; box-shadow: 0 4px 16px rgba(0,0,0,0.06);
+      padding: 24px; box-shadow: 0 4px 16px rgba(74,59,50,0.06);
     }
     h1, h2 { margin-top: 0; color: var(--primary-dark); text-align: center; }
     .hidden { display: none !important; }
@@ -34,24 +34,26 @@
     /* 表單與按鈕 */
     .form-group { margin-bottom: 18px; }
     label { display: block; font-weight: 700; margin-bottom: 6px; font-size: 1.05rem; }
-    select, input[type="text"] {
+    select, input[type="text"], input[type="password"] {
       width: 100%; padding: 14px; font-size: 1.1rem;
       border: 2px solid var(--border); border-radius: 10px;
       background: #fff; color: var(--text);
     }
     select:focus, input:focus { outline: none; border-color: var(--primary); }
     .btn {
-      display: block; width: 100%; padding: 16px;
-      font-size: 1.15rem; font-weight: 700; text-align: center;
+      display: block; width: 100%; padding: 15px;
+      font-size: 1.12rem; font-weight: 700; text-align: center;
       border: none; border-radius: 12px; cursor: pointer;
       background: var(--primary); color: #fff; transition: 0.2s;
     }
+    .btn:hover { background: var(--primary-dark); }
     .btn:active { transform: scale(0.98); }
-    .btn:disabled { background: #a5c4b1; cursor: not-allowed; }
+    .btn:disabled { background: #b7d7cb; cursor: not-allowed; }
     .btn-outline {
-      background: #fff; color: var(--primary);
+      background: #fff; color: var(--primary-dark);
       border: 2px solid var(--primary); margin-top: 12px;
     }
+    .btn-outline:hover { background: var(--primary-light); }
 
     /* 測驗介面 */
     .progress-bar {
@@ -87,7 +89,7 @@
     }
     .nav-row .btn { flex: 1; margin-top: 0; }
 
-    /* 結果頁 */
+    /* 結果頁與存證卡片 */
     .score-box {
       text-align: center; padding: 24px;
       background: var(--primary-light); border-radius: 14px;
@@ -97,16 +99,69 @@
     .review-item {
       border: 1px solid var(--border); border-radius: 12px;
       padding: 16px; margin-bottom: 14px;
+      page-break-inside: avoid;
     }
-    .review-item.wrong { border-left: 6px solid var(--danger); background: #fff9f9; }
+    .review-item.wrong { border-left: 6px solid var(--danger); background: #fff9fa; }
     .review-item.correct { border-left: 6px solid var(--primary); }
     .badge {
-      display: inline-block; padding: 2px 8px; border-radius: 6px;
+      display: inline-block; padding: 2px 10px; border-radius: 6px;
       font-size: 0.85rem; font-weight: 700; margin-bottom: 6px;
     }
-    .badge-wrong { background: #fdecea; color: var(--danger); }
+    .badge-wrong { background: #fdecef; color: var(--danger); }
     .badge-correct { background: var(--primary-light); color: var(--primary-dark); }
     .loading { text-align: center; padding: 40px 0; font-size: 1.15rem; color: var(--muted); }
+
+    /* 教師存證調閱區 */
+    .teacher-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 12px;
+    }
+    .attempt-card {
+      border: 2px solid var(--border); border-radius: 14px;
+      padding: 18px; margin-bottom: 20px; background: #fff;
+    }
+    .attempt-header {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+      gap: 8px; padding-bottom: 12px; margin-bottom: 12px;
+      border-bottom: 1px dashed var(--border);
+    }
+    .attempt-title { font-size: 1.15rem; font-weight: 800; color: var(--primary-dark); }
+    .attempt-meta { font-size: 0.92rem; color: var(--muted); }
+    .attempt-score {
+      font-size: 1.4rem; font-weight: 800; color: var(--primary-dark);
+      background: var(--primary-light); padding: 4px 14px; border-radius: 10px;
+    }
+    .toggle-detail-btn {
+      background: var(--bg); color: var(--text); border: 1px solid var(--border);
+      padding: 8px 14px; border-radius: 8px; cursor: pointer; font-weight: 700; font-size: 0.92rem;
+    }
+    .print-header { display: none; }
+
+    /* 自訂柔美彈窗（取代 alert / confirm） */
+    .modal-backdrop {
+      position: fixed; inset: 0; background: rgba(74, 59, 50, 0.35);
+      display: flex; align-items: center; justify-content: center;
+      padding: 20px; z-index: 999;
+    }
+    .modal-box {
+      background: #fff; border-radius: 16px; max-width: 400px; width: 100%;
+      padding: 24px; box-shadow: 0 12px 32px rgba(74,59,50,0.18);
+      text-align: center;
+    }
+    .modal-msg { font-size: 1.1rem; margin-bottom: 20px; color: var(--text); white-space: pre-wrap; }
+    .modal-actions { display: flex; gap: 10px; }
+    .modal-actions .btn { flex: 1; padding: 12px; font-size: 1rem; margin-top: 0; }
+
+    /* 列印／存 PDF 專用樣式（給行政或家長看時超乾淨） */
+    @media print {
+      body { background: #fff; padding: 0; }
+      .container { box-shadow: none; max-width: 100%; padding: 0; }
+      .no-print { display: none !important; }
+      .print-header {
+        display: block; text-align: center; margin-bottom: 18px;
+        padding-bottom: 10px; border-bottom: 2px solid var(--text);
+      }
+      .attempt-details { display: block !important; }
+    }
   </style>
 </head>
 <body>
@@ -115,12 +170,12 @@
   <!-- 1. 登入／基本資料頁 -->
   <div id="screen-start">
     <h1 id="quiz-title">社會測驗</h1>
-    
+
     <div class="form-group" id="unit-input-group">
       <label for="input-unit">測驗代碼（請等老師公布）</label>
-      <input type="text" id="input-unit" inputmode="numeric" pattern="[0-9]*" 
-       placeholder="請輸入數字代碼（例如 6401）"
-       oninput="this.value = this.value.replace(/[^0-9]/g, '')">
+      <input type="text" id="input-unit" inputmode="numeric" pattern="[0-9]*"
+             placeholder="請輸入數字代碼（例如 6401）"
+             oninput="this.value = this.value.replace(/[^0-9]/g, '')">
     </div>
 
     <div class="form-group">
@@ -164,9 +219,54 @@
       <div>本次得分</div>
       <div class="score-num" id="result-score">0</div>
       <div id="result-summary"></div>
-      <div id="sync-status" style="margin-top:8px; font-size:0.9rem; color:var(--muted);"></div>
+      <div id="sync-status" style="margin-top:8px; font-size:0.95rem; color:var(--muted);"></div>
     </div>
     <div id="review-list"></div>
+  </div>
+
+  <!-- 5. 教師調閱存證模式（網址加 ?teacher=1 進入） -->
+  <div id="screen-teacher" class="hidden">
+    <div class="no-print">
+      <h2>👩‍🏫 教師作答紀錄調閱（存證單）</h2>
+      <div class="form-group">
+        <label for="teacher-pin">教師密碼</label>
+        <input type="password" id="teacher-pin" placeholder="請輸入教師密碼（預設 1234）">
+      </div>
+      <div class="teacher-grid">
+        <div class="form-group">
+          <label for="teacher-class">班級</label>
+          <select id="teacher-class"></select>
+        </div>
+        <div class="form-group">
+          <label for="teacher-seat">座號</label>
+          <select id="teacher-seat"></select>
+        </div>
+      </div>
+      <div class="form-group">
+        <label for="teacher-code">測驗代碼（留空＝調閱該生所有測驗）</label>
+        <input type="text" id="teacher-code" inputmode="numeric" pattern="[0-9]*"
+               placeholder="例如 6401，或留空查詢全部"
+               oninput="this.value = this.value.replace(/[^0-9]/g, '')">
+      </div>
+      <div class="nav-row" style="margin-top: 8px; margin-bottom: 24px;">
+        <button class="btn" id="btn-fetch-history">查詢作答存證</button>
+        <button class="btn btn-outline hidden" id="btn-print-evidence">🖨️ 列印 / 存成 PDF</button>
+      </div>
+    </div>
+
+    <div class="print-header" id="print-header"></div>
+    <div id="teacher-results"></div>
+  </div>
+</div>
+
+<!-- 自訂提示與確認彈窗 -->
+<div id="custom-modal" class="modal-backdrop hidden">
+  <div class="modal-box">
+    <div id="modal-msg" class="modal-msg"></div>
+    <div class="modal-actions">
+      <button id="modal-cancel" class="btn btn-outline hidden">取消</button>
+      <button id="modal-ok" class="btn">確定</button>
+    </div>
   </div>
 </div>
 
@@ -192,37 +292,72 @@
     className: '',
     seatNumber: '',
     questions: [],
-    answers: {}, // { questionId: 'A' }
+    answers: {},
     currentIndex: 0
   };
 
-  // 解析網址參數 (?unit=4-1 或 ?ids=6-4-1-01,6-4-1-02)
+  // 解析網址參數 (?unit=6401、?ids=... 或 ?teacher=1)
   const urlParams = new URLSearchParams(window.location.search);
   const paramUnit = urlParams.get('unit') || '';
   const paramIds = urlParams.get('ids') || '';
+  const isTeacherMode = urlParams.get('teacher') === '1';
   const STORAGE_KEY = `quiz_save_${paramUnit || paramIds || 'manual'}`;
 
-    // 初始化介面
-    function init() {
-      const classSel = document.getElementById('select-class');
-      const seatSel = document.getElementById('select-seat');
-  
-      // 1. 產生班級選單
-      classSel.innerHTML = '<option value="">-- 請選擇班級 --</option>' +
-        Object.keys(CONFIG.CLASSES).map(c => `<option value="${c}">${c} 班</option>`).join('');
-  
-      // 2. 預設座號選單（還沒選班級前）
-      seatSel.innerHTML = '<option value="">-- 請先選擇班級 --</option>';
-  
-      // 3. 選完班級後，自動連動該班人數
-      classSel.addEventListener('change', () => {
-        const maxSeat = CONFIG.CLASSES[classSel.value] || 0;
-        let seatHtml = '<option value="">-- 請選擇座號 --</option>';
-        for (let i = 1; i <= maxSeat; i++) {
-          seatHtml += `<option value="${i}">${i} 號</option>`;
-        }
-        seatSel.innerHTML = seatHtml;
-      });
+  // ==========================================
+  // 自訂彈窗工具（取代瀏覽器原生 alert / confirm）
+  // ==========================================
+  function showDialog(message, isConfirm = false) {
+    return new Promise(resolve => {
+      const modal = document.getElementById('custom-modal');
+      const msgEl = document.getElementById('modal-msg');
+      const okBtn = document.getElementById('modal-ok');
+      const cancelBtn = document.getElementById('modal-cancel');
+
+      msgEl.textContent = message;
+      cancelBtn.classList.toggle('hidden', !isConfirm);
+      modal.classList.remove('hidden');
+
+      const cleanup = (result) => {
+        modal.classList.add('hidden');
+        okBtn.onclick = null;
+        cancelBtn.onclick = null;
+        resolve(result);
+      };
+
+      okBtn.onclick = () => cleanup(true);
+      cancelBtn.onclick = () => cleanup(false);
+    });
+  }
+
+  // 綁定班級與座號連動選單
+  function bindClassSeatSelectors(classSelId, seatSelId) {
+    const classSel = document.getElementById(classSelId);
+    const seatSel = document.getElementById(seatSelId);
+
+    classSel.innerHTML = '<option value="">-- 請選擇班級 --</option>' +
+      Object.keys(CONFIG.CLASSES).map(c => `<option value="${c}">${c} 班</option>`).join('');
+    seatSel.innerHTML = '<option value="">-- 請先選擇班級 --</option>';
+
+    classSel.addEventListener('change', () => {
+      const maxSeat = CONFIG.CLASSES[classSel.value] || 0;
+      let seatHtml = '<option value="">-- 請選擇座號 --</option>';
+      for (let i = 1; i <= maxSeat; i++) {
+        seatHtml += `<option value="${i}">${i} 號</option>`;
+      }
+      seatSel.innerHTML = seatHtml;
+    });
+  }
+
+  // 初始化介面
+  function init() {
+    bindClassSeatSelectors('select-class', 'select-seat');
+    bindClassSeatSelectors('teacher-class', 'teacher-seat');
+
+    // 若網址帶 ?teacher=1，直接進入教師調閱存證模式
+    if (isTeacherMode) {
+      showScreen('screen-teacher');
+      return;
+    }
 
     // 如果網址已經鎖定單元或題號，隱藏手動輸入框
     if (paramUnit || paramIds) {
@@ -241,17 +376,19 @@
           renderQuestion();
           return;
         }
-      } catch (e) { localStorage.removeItem(STORAGE_KEY); }
+      } catch (e) {
+        localStorage.removeItem(STORAGE_KEY);
+      }
     }
   }
 
   function showScreen(id) {
-    ['screen-start', 'screen-loading', 'screen-quiz', 'screen-result'].forEach(s => {
+    ['screen-start', 'screen-loading', 'screen-quiz', 'screen-result', 'screen-teacher'].forEach(s => {
       document.getElementById(s).classList.toggle('hidden', s !== id);
     });
   }
 
-  // 洗牌演算法（打亂選項防偷看）
+  // 洗牌演算法（打亂題目與選項防偷看）
   function shuffle(arr) {
     const copy = [...arr];
     for (let i = copy.length - 1; i > 0; i--) {
@@ -268,8 +405,8 @@
     const manualUnit = document.getElementById('input-unit').value.trim();
     const targetUnit = paramUnit || manualUnit;
 
-    if (!paramIds && !targetUnit) return alert('請先輸入測驗代碼喔！');
-    if (!className || !seatNumber) return alert('請先選擇你的班級和座號！');
+    if (!paramIds && !targetUnit) return showDialog('請先輸入測驗代碼喔！');
+    if (!className || !seatNumber) return showDialog('請先選擇你的班級和座號！');
 
     state.className = className;
     state.seatNumber = seatNumber;
@@ -281,18 +418,24 @@
       const query = paramIds
         ? `action=getQuestions&ids=${encodeURIComponent(paramIds)}`
         : `action=getQuestions&unit=${encodeURIComponent(targetUnit)}`;
-      
+
       const res = await fetch(`${CONFIG.API_URL}?${query}`);
       const json = await res.json();
 
-      if (json.status !== 'success' || !json.data || json.data.length === 0) {
-        alert('找不到題目！請確認測驗代碼是否正確，或題庫狀態已改為「已審核」。');
+      if (json.status === 'closed') {
+        await showDialog(json.message || '這份測驗目前尚未開放喔！');
         showScreen('screen-start');
         return;
       }
 
-      // 將每題選項打亂
-      state.questions = json.data.map(q => ({
+      if (json.status !== 'success' || !json.data || json.data.length === 0) {
+        await showDialog('找不到題目！請確認測驗代碼是否正確，或確認題庫已審核開放。');
+        showScreen('screen-start');
+        return;
+      }
+
+      // 同時打亂「題目順序」與「每題選項順序」
+      state.questions = shuffle(json.data).map(q => ({
         ...q,
         shuffledOptions: shuffle(q.options)
       }));
@@ -303,7 +446,7 @@
       showScreen('screen-quiz');
       renderQuestion();
     } catch (err) {
-      alert('連線失敗，請檢查網路連線後再試一次。');
+      await showDialog('連線失敗，請檢查網路連線後再試一次。');
       showScreen('screen-start');
     }
   });
@@ -354,11 +497,12 @@
   // 交卷與計分
   document.getElementById('btn-submit').onclick = async () => {
     const unanswered = state.questions.filter(q => !state.answers[q.id]).length;
-    if (unanswered > 0) {
-      if (!confirm(`還有 ${unanswered} 題還沒作答，確定要直接交卷嗎？`)) return;
-    } else {
-      if (!confirm('確定要交卷了嗎？交卷後就不能修改囉！')) return;
-    }
+    const confirmMsg = unanswered > 0
+      ? `還有 ${unanswered} 題還沒作答，確定要直接交卷嗎？`
+      : '確定要交卷了嗎？交卷後就不能修改囉！';
+
+    const confirmed = await showDialog(confirmMsg, true);
+    if (!confirmed) return;
 
     const submitBtn = document.getElementById('btn-submit');
     submitBtn.disabled = true;
@@ -439,6 +583,89 @@
       `;
     }).join('');
   }
+
+  // ==========================================
+  // 教師調閱存證模式邏輯
+  // ==========================================
+  document.getElementById('btn-fetch-history').addEventListener('click', async () => {
+    const pin = document.getElementById('teacher-pin').value.trim();
+    const className = document.getElementById('teacher-class').value;
+    const seatNumber = document.getElementById('teacher-seat').value;
+    const quizCode = document.getElementById('teacher-code').value.trim();
+
+    if (!pin) return showDialog('請輸入教師密碼！');
+    if (!className || !seatNumber) return showDialog('請選擇要調閱的班級與座號！');
+
+    const resultsEl = document.getElementById('teacher-results');
+    const printBtn = document.getElementById('btn-print-evidence');
+    resultsEl.innerHTML = '<div class="loading">正在調閱雲端作答紀錄，請稍候...</div>';
+    printBtn.classList.add('hidden');
+
+    try {
+      const query = `action=getHistory&pin=${encodeURIComponent(pin)}&className=${encodeURIComponent(className)}&seatNumber=${encodeURIComponent(seatNumber)}&quizCode=${encodeURIComponent(quizCode)}`;
+      const res = await fetch(`${CONFIG.API_URL}?${query}`);
+      const json = await res.json();
+
+      if (json.status !== 'success') {
+        resultsEl.innerHTML = '';
+        return showDialog(json.message || '查詢失敗，請確認密碼與網路連線。');
+      }
+
+      if (!json.records || json.records.length === 0) {
+        resultsEl.innerHTML = '<div class="loading">查無此學生的作答紀錄。</div>';
+        return;
+      }
+
+      // 設定列印抬頭
+      document.getElementById('print-header').innerHTML = `
+        <h2 style="margin-bottom:4px;">線上評量作答存證單</h2>
+        <div>學生：${className} 班 ${seatNumber} 號　｜　調閱範圍：${quizCode ? '測驗代碼 ' + quizCode : '全部測驗'}　｜　共 ${json.records.length} 筆作答紀錄</div>
+      `;
+
+      // 渲染歷次作答存證卡片
+      resultsEl.innerHTML = json.records.map((rec, idx) => {
+        const detailHtml = rec.details.map((d, qIdx) => `
+          <div class="review-item ${d.isCorrect ? 'correct' : 'wrong'}">
+            <span class="badge ${d.isCorrect ? 'badge-correct' : 'badge-wrong'}">
+              第 ${qIdx + 1} 題（${d.id}）：${d.isCorrect ? '答對' : '答錯'}
+            </span>
+            <div style="font-weight:700; margin-bottom:4px;">${d.question}</div>
+            <div>學生作答：<strong>${d.userAnsText}</strong></div>
+            ${!d.isCorrect ? `<div style="color:var(--primary-dark); font-weight:700;">正確答案：${d.correctAnsText}</div>` : ''}
+          </div>
+        `).join('');
+
+        return `
+          <div class="attempt-card">
+            <div class="attempt-header">
+              <div>
+                <div class="attempt-title">第 ${idx + 1} 次交卷（代碼：${rec.quizCode}）</div>
+                <div class="attempt-meta">交卷時間：${rec.timestamp}　｜　答對 ${rec.correctCount} / ${rec.totalCount} 題</div>
+              </div>
+              <div class="attempt-score">${rec.score} 分</div>
+            </div>
+            <div class="no-print" style="margin-bottom:12px;">
+              <button class="toggle-detail-btn" onclick="this.parentElement.nextElementSibling.classList.toggle('hidden')">
+                展開 / 收合本卷作答明細（${rec.details.length} 題）
+              </button>
+            </div>
+            <div class="attempt-details ${idx === 0 ? '' : 'hidden'}">
+              ${detailHtml || '<div style="color:var(--muted);">（此筆無明細資料）</div>'}
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      printBtn.classList.remove('hidden');
+    } catch (err) {
+      resultsEl.innerHTML = '';
+      showDialog('連線失敗，請確認 Apps Script 已重新部署為「新版本」。');
+    }
+  });
+
+  document.getElementById('btn-print-evidence').addEventListener('click', () => {
+    window.print();
+  });
 
   init();
 </script>
