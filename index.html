@@ -118,7 +118,9 @@
     
     <div class="form-group" id="unit-input-group">
       <label for="input-unit">測驗代碼（請看黑板輸入，例如：4-1）</label>
-      <input type="text" id="input-unit" placeholder="輸入單元代碼...">
+      <input type="text" id="input-unit" inputmode="numeric" pattern="[0-9]*" 
+       placeholder="請輸入數字代碼（例如 6401）"
+       oninput="this.value = this.value.replace(/[^0-9]/g, '')">
     </div>
 
     <div class="form-group">
