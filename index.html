@@ -3,19 +3,19 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>課堂互動測驗</title>
+  <title>彥平老師TEST</title>
   <style>
     :root {
-      --primary: #2e8b57;
-      --primary-light: #e8f5e9;
-      --primary-dark: #1e603b;
-      --bg: #f4f7f5;
-      --card: #ffffff;
-      --text: #2c3e50;
-      --muted: #6c757d;
-      --danger: #d9534f;
-      --border: #dce4de;
-    }
+      --primary: #52ad8f;        /* 主色：柔和薄荷綠（按鈕、重點） */
+      --primary-light: #e6f7f1;  /* 淺底：極淡薄荷牛奶色（選中選項） */
+      --primary-dark: #3f9176;   /* 深色：滑鼠移上去時的薄荷綠 */
+      --bg: #f6fbf9;             /* 背景：清爽的奶油薄荷白 */
+      --card: #ffffff;           /* 卡片：純白（保持題目乾淨好讀） */
+      --text: #4a3b32;           /* 主文字：溫潤深可可棕 */
+      --muted: #8c7b72;          /* 次要文字：柔和奶茶灰棕 */
+      --danger: #e07a82;         /* 錯誤提示：粉嫩珊瑚紅 */
+      --border: #d8ebe4;         /* 邊框：淡薄荷灰綠 */
+  }
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
     body {
       margin: 0; padding: 16px;
@@ -114,10 +114,10 @@
 <div class="container">
   <!-- 1. 登入／基本資料頁 -->
   <div id="screen-start">
-    <h1 id="quiz-title">課堂互動測驗</h1>
+    <h1 id="quiz-title">社會測驗</h1>
     
     <div class="form-group" id="unit-input-group">
-      <label for="input-unit">測驗代碼（請看黑板輸入，例如：4-1）</label>
+      <label for="input-unit">測驗代碼（請等老師公布）</label>
       <input type="text" id="input-unit" inputmode="numeric" pattern="[0-9]*" 
        placeholder="請輸入數字代碼（例如 6401）"
        oninput="this.value = this.value.replace(/[^0-9]/g, '')">
