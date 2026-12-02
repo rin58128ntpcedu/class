@@ -162,6 +162,27 @@
       }
       .attempt-details { display: block !important; }
     }
+
+    /* 自訂重新整理確認視窗 */
+    .modal-overlay {
+      position: fixed; inset: 0;
+      background: rgba(74, 59, 50, 0.45);
+      display: flex; align-items: center; justify-content: center;
+      padding: 16px; z-index: 9999;
+    }
+    .modal-card {
+      background: var(--card); border-radius: 16px;
+      padding: 24px; max-width: 400px; width: 100%;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.15);
+      text-align: center;
+    }
+    .modal-title { font-size: 1.25rem; font-weight: 800; color: var(--primary-dark); margin-bottom: 8px; }
+    .modal-desc { font-size: 0.95rem; color: var(--muted); margin-bottom: 20px; }
+    .modal-actions { display: flex; flex-direction: column; gap: 10px; }
+    .btn-danger-outline {
+      background: #fff; color: var(--danger);
+      border: 2px solid var(--danger);
+    }
   </style>
 </head>
 <body>
@@ -270,6 +291,18 @@
   </div>
 </div>
 
+<!-- 自訂重新整理確認視窗 -->
+<div id="resume-modal" class="modal-overlay hidden">
+  <div class="modal-card">
+    <div class="modal-title">確定要重新整理嗎？</div>
+    <div class="modal-desc" id="resume-modal-desc"></div>
+    <div class="modal-actions">
+      <button class="btn" id="btn-modal-resume">我要回到測驗</button>
+      <button class="btn btn-danger-outline" id="btn-modal-clear">確定重新整理</button>
+    </div>
+  </div>
+</div>
+  
 <script>
   // ==========================================
   // 系統設定區（之後要改班級或座號改這裡就好）
@@ -365,22 +398,32 @@
       document.getElementById('quiz-title').textContent = paramUnit ? `單元 ${paramUnit} 測驗` : '專屬加強測驗';
     }
 
-    // 檢查是否有未完成的暫存進度（防重整）
+    // 檢查是否有未完成的暫存進度（跳出薄荷風自訂視窗）
     const saved = localStorage.getItem(STORAGE_KEY);
     if (saved) {
       try {
         const parsed = JSON.parse(saved);
         if (parsed.questions && parsed.questions.length > 0) {
-          state = parsed;
-          showScreen('screen-quiz');
-          renderQuestion();
+          const modal = document.getElementById('resume-modal');
+          document.getElementById('resume-modal-desc').textContent =
+            `偵測到未交卷的紀錄（${parsed.className}班 ${parsed.seatNumber}號，代碼 ${parsed.quizCode}）`;
+          modal.classList.remove('hidden');
+
+          document.getElementById('btn-modal-resume').onclick = () => {
+            modal.classList.add('hidden');
+            state = parsed;
+            showScreen('screen-quiz');
+            renderQuestion();
+          };
+
+          document.getElementById('btn-modal-clear').onclick = () => {
+            localStorage.removeItem(STORAGE_KEY);
+            modal.classList.add('hidden');
+          };
           return;
         }
-      } catch (e) {
-        localStorage.removeItem(STORAGE_KEY);
-      }
+      } catch (e) { localStorage.removeItem(STORAGE_KEY); }
     }
-  }
 
   function showScreen(id) {
     ['screen-start', 'screen-loading', 'screen-quiz', 'screen-result', 'screen-teacher'].forEach(s => {
