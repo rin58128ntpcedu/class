@@ -151,18 +151,6 @@
     .modal-actions { display: flex; gap: 10px; }
     .modal-actions .btn { flex: 1; padding: 12px; font-size: 1rem; margin-top: 0; }
 
-    /* 列印／存 PDF 專用樣式（給行政或家長看時超乾淨） */
-    @media print {
-      body { background: #fff; padding: 0; }
-      .container { box-shadow: none; max-width: 100%; padding: 0; }
-      .no-print { display: none !important; }
-      .print-header {
-        display: block; text-align: center; margin-bottom: 18px;
-        padding-bottom: 10px; border-bottom: 2px solid var(--text);
-      }
-      .attempt-details { display: block !important; }
-    }
-
     /* 自訂重新整理確認視窗 */
     .modal-overlay {
       position: fixed; inset: 0;
@@ -178,10 +166,23 @@
     }
     .modal-title { font-size: 1.25rem; font-weight: 800; color: var(--primary-dark); margin-bottom: 8px; }
     .modal-desc { font-size: 0.95rem; color: var(--muted); margin-bottom: 20px; }
-    .modal-actions { display: flex; flex-direction: column; gap: 10px; }
+    .resume-actions { display: flex; flex-direction: column; gap: 10px; }
     .btn-danger-outline {
       background: #fff; color: var(--danger);
       border: 2px solid var(--danger);
+    }
+    .btn-danger-outline:hover { background: #fdecef; color: var(--danger); }
+
+    /* 列印／存 PDF 專用樣式（給行政或家長看時超乾淨） */
+    @media print {
+      body { background: #fff; padding: 0; }
+      .container { box-shadow: none; max-width: 100%; padding: 0; }
+      .no-print { display: none !important; }
+      .print-header {
+        display: block; text-align: center; margin-bottom: 18px;
+        padding-bottom: 10px; border-bottom: 2px solid var(--text);
+      }
+      .attempt-details { display: block !important; }
     }
   </style>
 </head>
@@ -296,13 +297,13 @@
   <div class="modal-card">
     <div class="modal-title">確定要重新整理嗎？</div>
     <div class="modal-desc" id="resume-modal-desc"></div>
-    <div class="modal-actions">
+    <div class="resume-actions">
       <button class="btn" id="btn-modal-resume">我要回到測驗</button>
       <button class="btn btn-danger-outline" id="btn-modal-clear">確定重新整理</button>
     </div>
   </div>
 </div>
-  
+
 <script>
   // ==========================================
   // 系統設定區（之後要改班級或座號改這裡就好）
@@ -422,8 +423,11 @@
           };
           return;
         }
-      } catch (e) { localStorage.removeItem(STORAGE_KEY); }
+      } catch (e) {
+        localStorage.removeItem(STORAGE_KEY);
+      }
     }
+  }
 
   function showScreen(id) {
     ['screen-start', 'screen-loading', 'screen-quiz', 'screen-result', 'screen-teacher'].forEach(s => {
