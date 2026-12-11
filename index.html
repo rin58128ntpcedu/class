@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <!-- 防止搜尋引擎收錄此校內教具庫根目錄 -->
+  <meta name="robots" content="noindex, nofollow" />
+  <title>課堂教具庫</title>
+
+  <style>
+    /* =====================================================================
+       全站變數設定（簡約溫潤的校內筆記本風格，無個人品牌元素）
+       ===================================================================== */
+    :root {
+      --bg-paper: #f7f6f0;
+      --card-bg: #ffffff;
+      --ink-dark: #2f2c28;
+      --ink-muted: #6e685f;
+      --accent-mint: #a8d5ba;
+      --accent-yellow: #f4e48e;
+      --border-line: #2f2c28;
+      --font-sans: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background-color: var(--bg-paper);
+      /* 極淡方格筆記紙底紋，乾淨不單調 */
+      background-image:
+        linear-gradient(rgba(47, 44, 40, 0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(47, 44, 40, 0.04) 1px, transparent 1px);
+      background-size: 26px 26px;
+      color: var(--ink-dark);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      line-height: 1.7;
+    }
+
+    /* 主提示卡片：俐落細邊框＋實色硬陰影 */
+    .notice-card {
+      width: 100%;
+      max-width: 480px;
+      background-color: var(--card-bg);
+      border: 2px solid var(--border-line);
+      border-radius: 10px;
+      box-shadow: 5px 5px 0 var(--border-line);
+      padding: 40px 32px;
+      position: relative;
+    }
+
+    /* 左上角膠帶小標籤 */
+    .badge {
+      display: inline-block;
+      background-color: var(--accent-yellow);
+      border: 1.5px solid var(--border-line);
+      padding: 2px 12px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      margin-bottom: 18px;
+    }
+
+    .notice-title {
+      font-size: clamp(1.45rem, 4vw, 1.75rem);
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      margin-bottom: 14px;
+      text-wrap: balance;
+    }
+
+    .notice-desc {
+      font-size: 1rem;
+      color: var(--ink-dark);
+      margin-bottom: 20px;
+    }
+
+    /* 底部虛線小提醒 */
+    .notice-hint {
+      border-top: 1.5px dashed rgba(47, 44, 40, 0.25);
+      padding-top: 16px;
+      font-size: 0.86rem;
+      color: var(--ink-muted);
+    }
+
+    /* （選用）若日後想加上 Padlet 按鈕時使用的樣式 */
+    .padlet-btn {
+      display: inline-block;
+      margin-top: 6px;
+      margin-bottom: 20px;
+      padding: 10px 22px;
+      background-color: var(--accent-mint);
+      color: var(--ink-dark);
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.95rem;
+      border: 2px solid var(--border-line);
+      border-radius: 8px;
+      box-shadow: 3px 3px 0 var(--border-line);
+      transition: transform 0.12s ease, box-shadow 0.12s ease;
+    }
+
+    .padlet-btn:hover {
+      transform: translate(-1px, -1px);
+      box-shadow: 4px 4px 0 var(--border-line);
+    }
+
+    .padlet-btn:active {
+      transform: translate(2px, 2px);
+      box-shadow: 1px 1px 0 var(--border-line);
+    }
+
+    @media (max-width: 480px) {
+      .notice-card {
+        padding: 32px 22px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <main class="notice-card" role="main">
+    <div class="badge">CLASSROOM RESOURCES</div>
+
+    <h1 class="notice-title">這裡是課堂教具庫</h1>
+
+    <p class="notice-desc">
+      請從老師提供的 <strong>Padlet 連結</strong> 進入對應的課程測驗或互動工具喔！
+    </p>
+
+    <!--
+      💡 選用功能：如果你想讓學生可以直接點按鈕跳回校內 Padlet，
+      只要把這段註解刪掉，並把 href 裡的網址換成你的校內 Padlet 網址即可：
+
+      <a class="padlet-btn" href="https://padlet.com/你的校內網址" target="_blank" rel="noopener noreferrer">
+        📌 前往課堂 Padlet 總基地
+      </a>
+    -->
+
+    <p class="notice-hint">
+      如果不小心迷路點到這裡，直接關閉此分頁或回到原本的課堂連結即可。
+    </p>
+  </main>
+
+</body>
+</html>
